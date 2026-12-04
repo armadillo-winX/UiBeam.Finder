@@ -3,10 +3,6 @@ namespace UiBeam.Finder.Core
 // UiBeam.Finder では，文字を座標(タプル型)で管理します．
 // 文字列は行列で管理し，(0, 1) は0行2文字目の文字を表します．
 type Finder(charMatrix: char[][]) =
-    // "ういビーム" の座標セットをリストで格納
-    // e.g. [ [ (0,1); (0,2); ... ] ; ... ]
-    let mutable uibeamList: ((int*int) list) list = []
-
     member val CharMatrix = charMatrix with private get
 
     // 座標から文字を取得
@@ -47,52 +43,45 @@ type Finder(charMatrix: char[][]) =
         else
             uCharsList
 
-    /// <summary>
-    /// "ういビーム" を探索します
-    /// </summary>
-    member this.Start() =
-        let uCharsList = this.getUChars 0 0 []
-
-        if uCharsList |> List.length > 0 then
-            let mutable nUiBeamList: ((int*int) list) list = []
-            for ucharCoordinate in uCharsList do
+    // state は、いまどの文字を探索しているかを表します
+    // 0 -> う、1 -> い、2 -> ビ、3 -> ー、4 -> ム
+    // uiBeamList に"ういビーム" の座標セットをリストで格納
+    // e.g. [ [ (0,1); (0,2); ... ] ; ... ]
+    member this.findUiBeam (state: int) (uiBeamList: ((int*int) list) list) =
+        // 新しいういビームの座標セットリスト
+        let mutable nUiBeamList : ((int*int) list) list = []
+        match state with
+        | 0 ->
+            let ucharsList = this.getUChars 0 0 []
+            for ucharCoordinate in ucharsList do
                 nUiBeamList <- nUiBeamList @ [[ucharCoordinate]]
 
-            uibeamList <- nUiBeamList
-
-            // state はいまどの文字を探索しているかを示す変数
-            // 0 -> う
-            // 1 -> い
-            // 2 -> ビ
-            // 3 -> ー
-            // 4 -> ム
-            let mutable state = 1
-            while state < 5 do
-                // 新しい "ういビーム" の座標セットのリスト
-                let mutable nUiBeamList: ((int*int) list) list = []
-                for uibeam in uibeamList do
-                    let (ll, lc) = uibeam.[state-1]
-
-                    // 次に来る文字の座標セット
-                    let nextChars = [| 
+            this.findUiBeam (state+1) nUiBeamList
+        | s when 1 <= s && s <= 4 ->
+            for uibeam in uiBeamList do
+                let (ll, lc) = uibeam.[state - 1]
+                // 次に来る文字の座標セットのリスト
+                let nextChars = [| 
                         (ll, lc + 1);  // 横並び
                         (ll + 1, lc);      // 縦読み
                         (ll + 1, lc + 1)   // 斜め読み
                         (ll + 1, lc - 1)   // 斜め読み
                         |]
+                for (nl, nc) in nextChars do
+                    let next = this.getChar nl nc
+                    match next with
+                    | Some c -> 
+                        if this.checkChar state c then 
+                            let nUiBeam = uibeam @ [(nl, nc)]
+                            nUiBeamList <- nUiBeamList @ [nUiBeam]
+                        else
+                            ()
+                    | None -> ()
+            this.findUiBeam (state+1) nUiBeamList
+        |_ -> uiBeamList
 
-                    for (nl, nc) in nextChars do
-                        let next = this.getChar nl nc
-                        match next with
-                        | Some c -> 
-                            if this.checkChar state c then 
-                                let nUiBeam = uibeam @ [(nl, nc)]
-                                nUiBeamList <- nUiBeamList @ [nUiBeam]
-                            else
-                                ()
-                        | None -> ()
-
-                uibeamList <- nUiBeamList
-                state <- state + 1
-
-        uibeamList
+    /// <summary>
+    /// "ういビーム" を探索します
+    /// </summary>
+    member this.Start() =
+        this.findUiBeam 0 []
