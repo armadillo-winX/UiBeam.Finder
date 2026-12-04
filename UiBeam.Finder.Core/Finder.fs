@@ -3,9 +3,6 @@ namespace UiBeam.Finder.Core
 // UiBeam.Finder では，文字を座標(タプル型)で管理します．
 // 文字列は行列で管理し，(0, 1) は0行2文字目の文字を表します．
 type Finder(charMatrix: char[][]) =
-    // 'う' に相当する文字のすべての座標をリストで格納
-    let mutable uCharsList : (int*int) list = []
-
     // "ういビーム" の座標セットをリストで格納
     // e.g. [ [ (0,1); (0,2); ... ] ; ... ]
     let mutable uibeamList: ((int*int) list) list = []
@@ -32,26 +29,29 @@ type Finder(charMatrix: char[][]) =
         | 4 -> CharUtil.isMu c
         |_ -> false
 
-    // 再帰的に 'う' に相当する文字のすべての座標を取得して uCharsList に格納
-    member private this.getUChars (lineIndex: int) (charIndex: int) =
+    // 再帰的に 'う' に相当する文字のすべての座標を取得して list に格納して返します
+    member private this.getUChars (lineIndex: int) (charIndex: int) (uCharsList: (int*int) list) =
+        let mutable nUcharsList: (int*int) list = []
         if lineIndex < Array.length this.CharMatrix then
             let line = this.CharMatrix.[lineIndex]
             if charIndex < Array.length line then
                 let char = line.[charIndex]
                 if CharUtil.isU char then
-                    uCharsList <- uCharsList @ [(lineIndex, charIndex)]
+                    nUcharsList <- nUcharsList @ [(lineIndex, charIndex)]
 
                 // 行の次の文字に移る
-                this.getUChars lineIndex (charIndex + 1)
+                this.getUChars lineIndex (charIndex + 1) (uCharsList @ nUcharsList)
             else
                 // 次の行に移る
-                this.getUChars (lineIndex + 1) 0
+                this.getUChars (lineIndex + 1) 0 uCharsList
+        else
+            uCharsList
 
     /// <summary>
     /// "ういビーム" を探索します
     /// </summary>
     member this.Start() =
-        this.getUChars 0 0
+        let uCharsList = this.getUChars 0 0 []
 
         if uCharsList |> List.length > 0 then
             let mutable nUiBeamList: ((int*int) list) list = []
