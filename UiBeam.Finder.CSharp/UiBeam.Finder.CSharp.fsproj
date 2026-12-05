@@ -16,4 +16,8 @@
     <Compile Include="Finder.fs" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\UiBeam.Finder.Core\UiBeam.Finder.Core.fsproj" />
+  </ItemGroup>
+
 </Project>
