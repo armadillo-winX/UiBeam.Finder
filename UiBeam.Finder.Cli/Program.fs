@@ -30,7 +30,7 @@ let find (text: string) =
     printfn ""
 
     let finder = new Finder(arr)
-    let uibeamList = finder.Start()
+    let uibeamList = finder.start()
     //printfn "uibeamList = %A" uibeamList
 
     let uibeamCount = uibeamList |> List.length

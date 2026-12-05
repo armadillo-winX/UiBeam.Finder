@@ -83,5 +83,5 @@ type Finder(charMatrix: char[][]) =
     /// <summary>
     /// "ういビーム" を探索します
     /// </summary>
-    member this.Start() =
+    member this.start() =
         this.findUiBeam 0 []
