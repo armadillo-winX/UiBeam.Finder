@@ -13,6 +13,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Include="TextMatrix.fs" />
     <Compile Include="MatrixUtil.fs" />
     <Compile Include="Finder.fs" />
   </ItemGroup>
