@@ -12,7 +12,7 @@ module TextMatrix =
     /// テキストを受け取り、改行で行分割し、空白行を除去してから
     /// 各行を char の配列に変換して配列の配列を返します。
     /// null が与えられた場合は空の配列を返します。
-    let ToCharMatrix (text: string) : char[][] =
+    let toCharMatrix (text: string) : char[][] =
         if isNull text then
             Array.empty<char[]>
         else

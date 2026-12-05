@@ -25,7 +25,7 @@ let rec isUiBeam (uibeamList: (int*int) list list) ((l, c): int*int) (uibeamInde
 
 // テキストからういビームを探索して結果を出力します
 let find (text: string) =
-    let arr = TextMatrix.ToCharMatrix text
+    let arr = TextMatrix.toCharMatrix text
     printfn "[探索する文字列]\r\n%s" text
     printfn ""
 
