@@ -17,7 +17,7 @@
                 <MenuItem x:Name="StartFinderMenuItem" Header="ういビームを探索(_S)" Click="StartFinderMenuItemClick"/>
             </MenuItem>
             <MenuItem Header="ヘルプ(_H)">
-                <MenuItem x:Name="AboutMenuItem" Header="バージョン情報(_A)"/>
+                <MenuItem x:Name="AboutMenuItem" Header="バージョン情報(_A)" Click="AboutMenuItemClick"/>
             </MenuItem>
         </Menu>
         <Label Content="ういビームを探索したい文章:" HorizontalAlignment="Left" Margin="10,23,0,0" VerticalAlignment="Top"/>

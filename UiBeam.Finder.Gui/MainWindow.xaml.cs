@@ -132,5 +132,15 @@ namespace UiBeam.Finder.Gui
                     MessageBoxButton.OK, MessageBoxImage.Exclamation);
             }
         }
+
+        private void AboutMenuItemClick(object sender, RoutedEventArgs e)
+        {
+            var info = $"{_appName}" +
+                $"バージョン: {_appVersion}" +
+                $"{VersionInfo.Copyright}" +
+                $"ランタイム: {VersionInfo.DotNetVersion}";
+            MessageBox.Show(this, info, "バージョン情報",
+                MessageBoxButton.OK, MessageBoxImage.Information);
+        }
     }
 }
