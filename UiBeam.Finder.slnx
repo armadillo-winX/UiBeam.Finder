@@ -2,4 +2,5 @@
   <Project Path="UiBeam.Finder.Cli/UiBeam.Finder.Cli.fsproj" Id="0c22610e-8ff2-4ec3-9722-40b7a7e47d8d" />
   <Project Path="UiBeam.Finder.Core/UiBeam.Finder.Core.fsproj" />
   <Project Path="UiBeam.Finder.CSharp/UiBeam.Finder.CSharp.fsproj" Id="7d8fcc74-7c04-4958-be4f-570a787bf992" />
+  <Project Path="UiBeam.Finder.Gui/UiBeam.Finder.Gui.csproj" Id="298f5826-1882-4bcc-b068-ef05b2e6ae14" />
 </Solution>
