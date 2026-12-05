@@ -16,9 +16,15 @@ namespace UiBeam.Finder.Gui
     /// </summary>
     public partial class MainWindow : Window
     {
+
+        private readonly string? _appName = VersionInfo.AppName;
+        private readonly string? _appVersion = VersionInfo.AppVersion;
+
         public MainWindow()
         {
             InitializeComponent();
+
+            this.Title = $"{_appName} ver.{_appVersion}";
         }
     }
 }
