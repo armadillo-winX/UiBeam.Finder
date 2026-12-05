@@ -47,7 +47,7 @@ type Finder(charMatrix: char[][]) =
     // 0 -> う、1 -> い、2 -> ビ、3 -> ー、4 -> ム
     // uiBeamList に"ういビーム" の座標セットをリストで格納
     // e.g. [ [ (0,1); (0,2); ... ] ; ... ]
-    member this.findUiBeam (state: int) (uiBeamList: ((int*int) list) list) =
+    member private this.findUiBeam (state: int) (uiBeamList: ((int*int) list) list) =
         // 新しいういビームの座標セットリスト
         let mutable nUiBeamList : ((int*int) list) list = []
         match state with
