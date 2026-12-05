@@ -119,7 +119,7 @@ namespace UiBeam.Finder.Gui
                 {
                     var run = new Run()
                     {
-                        Text = "ういビーム検出器は、ういビームを検出できませんでした。",
+                        Text = "ういビーム検出器はういビームを発見できませんでした。",
                         Foreground = System.Windows.Media.Brushes.Black
                     };
                     OutputBlock.Text = "";

@@ -53,7 +53,7 @@ let find (text: string) =
             lineIndex <- lineIndex + 1
         Console.Write("\r\n")
     else
-        printfn "ういビーム検出器はういビームを発見できませんでした．\r\n"
+        printfn "ういビーム検出器はういビームを発見できませんでした。\r\n"
 
 let rec mainLoop () =
     printfn "テキストファイルのパスを入力 (または :q で終了):"
@@ -72,7 +72,7 @@ let rec mainLoop () =
 
             mainLoop()
         else
-            printfn "ファイル '%s' は存在しません．\r\n" input
+            printfn "ファイル '%s' は存在しません。\r\n" input
             mainLoop()
     
 
@@ -91,7 +91,7 @@ let main args =
     printfn "---------------------------------------------------------------------------"
 
     if args |> Array.length = 0 then
-        printfn "テキストファイルの文字列からういビームを発見します．"
+        printfn "テキストファイルの文字列からういビームを発見します。"
         mainLoop()
     else if args |> Array.length = 1 then
         let filePath = args.[0]
@@ -104,10 +104,10 @@ let main args =
                 printfn "エラー\r\n%s\r\n" ex.Message
                 1
         else
-            printfn "ファイル '%s' は存在しません．\r\n" filePath
+            printfn "ファイル '%s' は存在しません。\r\n" filePath
             1
     else
-        printfn "コマンドライン引数が多すぎます．"
-        printfn "%s では，コマンドライン引数を指定しないか，またはファイルパスをコマンドライン引数として指定可能です．" appName
+        printfn "コマンドライン引数が多すぎます。"
+        printfn "%s では、コマンドライン引数を指定しないか、またはファイルパスをコマンドライン引数として指定可能です。" appName
         printfn "[例] PS> ./uibf \"D:\\test\\sample.txt\""
         1
