@@ -2,7 +2,7 @@ namespace UiBeam.Finder.Core
 
 // UiBeam.Finder では，文字を座標(タプル型)で管理します．
 // 文字列は行列で管理し，(0, 1) は0行2文字目の文字を表します．
-type Finder(charMatrix: char[][]) =
+type UiBeamFinder(charMatrix: char[][]) =
     member val CharMatrix = charMatrix with private get
 
     // 座標から文字を取得
