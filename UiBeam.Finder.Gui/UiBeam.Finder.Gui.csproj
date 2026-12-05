@@ -9,4 +9,8 @@
 	<Product>ういビーム検出器 GUI</Product>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\UiBeam.Finder.CSharp\UiBeam.Finder.CSharp.fsproj" />
+  </ItemGroup>
+
 </Project>
