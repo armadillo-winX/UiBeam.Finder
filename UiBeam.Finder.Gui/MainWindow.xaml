@@ -11,7 +11,7 @@
             <MenuItem Header="ファイル(_F)">
                 <MenuItem x:Name="OpenTextFileMenuItem" Header="テキストファイルから読み込む(_O)"/>
                 <Separator/>
-                <MenuItem x:Name="CloseMenuItem"/>
+                <MenuItem x:Name="CloseMenuItem" Click="CloseMenuItemClick"/>
             </MenuItem>
             <MenuItem Header="操作(_A)">
                 <MenuItem x:Name="StartFinderMenuItem" Header="ういビームを探索(_S)"/>

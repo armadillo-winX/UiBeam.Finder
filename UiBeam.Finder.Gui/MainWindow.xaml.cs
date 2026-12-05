@@ -26,5 +26,10 @@ namespace UiBeam.Finder.Gui
 
             this.Title = $"{_appName} ver.{_appVersion}";
         }
+
+        private void CloseMenuItemClick(object sender, RoutedEventArgs e)
+        {
+            this.Close();
+        }
     }
 }
