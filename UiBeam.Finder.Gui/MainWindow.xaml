@@ -9,7 +9,7 @@
     <Grid>
         <Menu Height="18" VerticalAlignment="Top">
             <MenuItem Header="ファイル(_F)">
-                <MenuItem x:Name="OpenTextFileMenuItem" Header="テキストファイルから読み込む(_O)"/>
+                <MenuItem x:Name="OpenTextFileMenuItem" Header="テキストファイルから読み込む(_O)" Click="OpenTextFileMenuItemClick"/>
                 <Separator/>
                 <MenuItem x:Name="CloseMenuItem" Click="CloseMenuItemClick"/>
             </MenuItem>

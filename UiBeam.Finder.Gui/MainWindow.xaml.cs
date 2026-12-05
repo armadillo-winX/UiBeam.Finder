@@ -1,4 +1,6 @@
-﻿using System.Text;
+﻿using Microsoft.Win32;
+using System.IO;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -30,6 +32,29 @@ namespace UiBeam.Finder.Gui
         private void CloseMenuItemClick(object sender, RoutedEventArgs e)
         {
             this.Close();
+        }
+
+        private void OpenTextFileMenuItemClick(object sender, RoutedEventArgs e)
+        {
+            OpenFileDialog openFileDialog = new();
+            openFileDialog.Filter = "テキストファイル|*.txt|すべてのファイル|*.*";
+            if (openFileDialog.ShowDialog() == true)
+            {
+                var filePath = openFileDialog.FileName;
+                if (File.Exists(filePath))
+                {
+                    try
+                    {
+                        var content = File.ReadAllText(filePath, Encoding.UTF8);
+                        InputBox.Text = content;
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(this, $"ファイル '{filePath}' を開けませんでした。\n{ex.Message}", "エラー",
+                            MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
+            }
         }
     }
 }
