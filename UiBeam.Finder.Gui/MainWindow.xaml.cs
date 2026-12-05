@@ -135,10 +135,10 @@ namespace UiBeam.Finder.Gui
 
         private void AboutMenuItemClick(object sender, RoutedEventArgs e)
         {
-            var info = $"{_appName}" +
-                $"バージョン: {_appVersion}" +
-                $"{VersionInfo.Copyright}" +
-                $"ランタイム: {VersionInfo.DotNetVersion}";
+            var info = $"{_appName}\r\n" +
+                $"バージョン: {_appVersion}\r\n" +
+                $"{VersionInfo.Copyright}\r\n" +
+                $"ランタイム: {VersionInfo.DotNetVersion}\r\n";
             MessageBox.Show(this, info, "バージョン情報",
                 MessageBoxButton.OK, MessageBoxImage.Information);
         }
