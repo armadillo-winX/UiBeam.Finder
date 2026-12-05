@@ -2,14 +2,7 @@
 using System.IO;
 using System.Text;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
 using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using UiBeam.Finder.CSharp;
 
 namespace UiBeam.Finder.Gui
@@ -37,7 +30,7 @@ namespace UiBeam.Finder.Gui
         /// <param name="column"></param>
         /// <param name="uibeamsList"></param>
         /// <returns></returns>
-        private bool IsUiBeam(int line, int column , (int, int)[][] uibeamsList)
+        private bool IsUiBeam(int line, int column, (int, int)[][] uibeamsList)
         {
             foreach (var uibeam in uibeamsList)
             {
