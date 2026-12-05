@@ -5,13 +5,13 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:UiBeam.Finder.Gui"
         mc:Ignorable="d"
-        Title="MainWindow" Height="514" Width="800">
+        Title="MainWindow" Height="551" Width="800">
     <Grid>
         <Menu Height="18" VerticalAlignment="Top">
             <MenuItem Header="ファイル(_F)">
                 <MenuItem x:Name="OpenTextFileMenuItem" Header="テキストファイルから読み込む(_O)" Click="OpenTextFileMenuItemClick"/>
                 <Separator/>
-                <MenuItem x:Name="CloseMenuItem" Click="CloseMenuItemClick"/>
+                <MenuItem x:Name="CloseMenuItem" Header="終了(_X)" Click="CloseMenuItemClick"/>
             </MenuItem>
             <MenuItem Header="操作(_A)">
                 <MenuItem x:Name="StartFinderMenuItem" Header="ういビームを探索(_S)" Click="StartFinderMenuItemClick"/>
@@ -24,7 +24,7 @@
         <TextBox
             x:Name="InputBox"
             AcceptsReturn="True" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
-            Margin="10,54,10,0" TextWrapping="NoWrap" Text="" VerticalAlignment="Top" Height="151"/>
+            Margin="10,54,10,0" TextWrapping="NoWrap" Text="" VerticalAlignment="Top" Height="151" FontSize="14"/>
         <Button
             x:Name="StartFinderButton"
             Width="90" Height="24"
@@ -35,7 +35,7 @@
                 <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
                     <Grid>
                         <TextBlock 
-                            x:Name="OutputBlock" TextWrapping="NoWrap" Margin="10,10,10,10"/>
+                            x:Name="OutputBlock" TextWrapping="NoWrap" Margin="10,10,10,10" FontSize="14"/>
                     </Grid>
                 </ScrollViewer>
 
