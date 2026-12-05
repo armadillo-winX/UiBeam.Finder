@@ -9,7 +9,7 @@
   <ItemGroup>
     <Compile Include="CharUtil.fs" />
     <Compile Include="TextMatrix.fs" />
-    <Compile Include="Finder.fs" />
+    <Compile Include="UiBeamFinder.fs" />
   </ItemGroup>
 
 </Project>
