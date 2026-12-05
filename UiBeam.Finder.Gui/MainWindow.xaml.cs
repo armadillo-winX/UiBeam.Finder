@@ -30,6 +30,26 @@ namespace UiBeam.Finder.Gui
             this.Title = $"{_appName} ver.{_appVersion}";
         }
 
+        /// <summary>
+        /// 指定された行、列の文字が、ういビームの文字座標のどれかに引っかかるかを調べます。
+        /// </summary>
+        /// <param name="line"></param>
+        /// <param name="column"></param>
+        /// <param name="uibeamsList"></param>
+        /// <returns></returns>
+        private bool IsUiBeam(int line, int column , (int, int)[][] uibeamsList)
+        {
+            foreach (var uibeam in uibeamsList)
+            {
+                var coordinates = (line, column);
+                if (uibeam.Contains(coordinates))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         private void CloseMenuItemClick(object sender, RoutedEventArgs e)
         {
             this.Close();
@@ -55,6 +75,68 @@ namespace UiBeam.Finder.Gui
                             MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
+            }
+        }
+
+        private void StartFinderMenuItemClick(object sender, RoutedEventArgs e)
+        {
+            if (InputBox.Text.Length > 0)
+            {
+                var content = InputBox.Text;
+                var matrix = TextMatrix.ToCharMatrix(content);
+                var uibeamList = UiBeamFinder.Start(matrix);
+                if (uibeamList.Length > 0)
+                {
+                    OutputBlock.Text = "";
+
+                    int lineIndex = 0;
+                    foreach (var line in matrix)
+                    {
+                        for (int columnIndex = 0; columnIndex < line.Length; columnIndex++)
+                        {
+                            if (IsUiBeam(lineIndex, columnIndex, uibeamList))
+                            {
+                                var run = new Run()
+                                {
+                                    Text = line[columnIndex].ToString(),
+                                    Foreground = System.Windows.Media.Brushes.Red
+                                };
+                                OutputBlock.Inlines.Add(run);
+                            }
+                            else
+                            {
+                                var run = new Run()
+                                {
+                                    Text = line[columnIndex].ToString(),
+                                    Foreground = System.Windows.Media.Brushes.Black
+                                };
+                                OutputBlock.Inlines.Add(run);
+                            }
+                        }
+
+                        var newLineRun = new Run()
+                        {
+                            Text = Environment.NewLine,
+                        };
+                        OutputBlock.Inlines.Add(newLineRun);
+                        lineIndex++;
+                    }
+                }
+                else
+                {
+                    var run = new Run()
+                    {
+                        Text = "ういビーム検出器は、ういビームを検出できませんでした。",
+                        Foreground = System.Windows.Media.Brushes.Black
+                    };
+                    OutputBlock.Text = "";
+                    OutputBlock.Inlines.Add(run);
+                }
+            }
+            else
+            {
+                MessageBox.Show(this, "ういビームを探索したい文章を入力してください。", "ういビームを探索",
+                    MessageBoxButton.OK, MessageBoxImage.Exclamation);
             }
         }
     }

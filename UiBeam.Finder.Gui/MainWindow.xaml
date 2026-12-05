@@ -14,7 +14,7 @@
                 <MenuItem x:Name="CloseMenuItem" Click="CloseMenuItemClick"/>
             </MenuItem>
             <MenuItem Header="操作(_A)">
-                <MenuItem x:Name="StartFinderMenuItem" Header="ういビームを探索(_S)"/>
+                <MenuItem x:Name="StartFinderMenuItem" Header="ういビームを探索(_S)" Click="StartFinderMenuItemClick"/>
             </MenuItem>
             <MenuItem Header="ヘルプ(_H)">
                 <MenuItem x:Name="AboutMenuItem" Header="バージョン情報(_A)"/>
@@ -28,7 +28,8 @@
         <Button
             x:Name="StartFinderButton"
             Width="90" Height="24"
-            Content="探索(_S)" HorizontalAlignment="Center" Margin="0,210,0,0" VerticalAlignment="Top"/>
+            Content="探索(_S)" HorizontalAlignment="Center" Margin="0,210,0,0" VerticalAlignment="Top"
+            Click="StartFinderMenuItemClick"/>
         <GroupBox Header="出力" Margin="0,239,0,0">
             <Grid>
                 <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
