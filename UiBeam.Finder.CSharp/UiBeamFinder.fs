@@ -5,4 +5,8 @@ module CoreUiBeamFinder = UiBeam.Finder.Core.UiBeamFinder
 [<AbstractClass; Sealed>]
 type UiBeamFinder() =
     static member Start(charsMatrix: char[][]) =
-        charsMatrix |> CoreUiBeamFinder.start |> MatrixUtil.toCsMatrix
+        match Option.ofObj charsMatrix with
+        | Some m ->
+            m |> CoreUiBeamFinder.start |> MatrixUtil.toCsMatrix
+        | None ->
+            Array.empty

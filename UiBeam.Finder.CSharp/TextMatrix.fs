@@ -6,4 +6,8 @@ module CoreTextMatrix = UiBeam.Finder.Core.TextMatrix
 type TextMatrix() =
     
     static member ToCharMatrix(text: string): char[][] =
-        text |> CoreTextMatrix.toCharMatrix
+        match Option.ofObj text with
+        | Some t ->
+            t |> CoreTextMatrix.toCharMatrix
+        | None ->
+            Array.empty<char[]>
