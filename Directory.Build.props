@@ -4,7 +4,7 @@
 		<Copyright>Copyright (c) 2026 $(Authors)</Copyright>
 		<Version>$(VersionPrefix)$(VersionSuffix)</Version>
 		<VersionPrefix>1.0.0</VersionPrefix>
-		<VersionSuffix>preview.0</VersionSuffix>
+		<VersionSuffix>preview.1</VersionSuffix>
 		<IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
 	</PropertyGroup>
 </Project>
