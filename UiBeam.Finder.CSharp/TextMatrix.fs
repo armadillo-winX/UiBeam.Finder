@@ -1,9 +1,9 @@
 namespace UiBeam.Finder.CSharp
 
-open UiBeam.Finder.Core
+module CoreTextMatrix = UiBeam.Finder.Core.TextMatrix
 
 [<AbstractClass; Sealed>]
 type TextMatrix() =
     
     static member ToCharMatrix((text: string)): char[][] =
-        text |> TextMatrix.toCharMatrix
+        text |> CoreTextMatrix.toCharMatrix

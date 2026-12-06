@@ -1,8 +1,8 @@
 ﻿namespace UiBeam.Finder.CSharp
 
-open UiBeam.Finder.Core
+module CoreUiBeamFinder = UiBeam.Finder.Core.UiBeamFinder
 
 [<AbstractClass; Sealed>]
 type UiBeamFinder() =
     static member Start(charsMatrix: char[][]) =
-        charsMatrix |> UiBeamFinder.start |> MatrixUtil.toCsMatrix
+        charsMatrix |> CoreUiBeamFinder.start |> MatrixUtil.toCsMatrix
