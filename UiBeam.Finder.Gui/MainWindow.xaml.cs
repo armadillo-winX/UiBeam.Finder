@@ -20,7 +20,7 @@ namespace UiBeam.Finder.Gui
         {
             InitializeComponent();
 
-            this.Title = $"{_appName} ver.{_appVersion}";
+            this.Title = $"{_appName}";
             OutputStatusBlock.Text = "";
         }
 
