@@ -29,8 +29,7 @@ let find (text: string) =
     printfn "[探索する文字列]\r\n%s" text
     printfn ""
 
-    let finder = new UiBeamFinder(arr)
-    let uibeamList = finder.start()
+    let uibeamList = arr |> UiBeamFinder.start
     //printfn "uibeamList = %A" uibeamList
 
     let uibeamCount = uibeamList |> List.length
