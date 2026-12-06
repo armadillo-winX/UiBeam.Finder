@@ -26,16 +26,14 @@ module UiBeamFinder =
 
     // 再帰的に 'う' に相当する文字のすべての座標を取得して list に格納して返します
     let rec private getUChars (charsMatrix: char[][]) (lineIndex: int) (charIndex: int) (uCharsList: (int*int) list) =
-        let mutable nUcharsList: (int*int) list = []
         if lineIndex < Array.length charsMatrix then
             let line = charsMatrix.[lineIndex]
             if charIndex < Array.length line then
                 let char = line.[charIndex]
                 if CharUtil.isU char then
-                    nUcharsList <- nUcharsList @ [(lineIndex, charIndex)]
-
-                // 行の次の文字に移る
-                getUChars charsMatrix lineIndex (charIndex + 1) (uCharsList @ nUcharsList)
+                    uCharsList @ [(lineIndex, charIndex)] |> getUChars charsMatrix lineIndex (charIndex + 1)
+                else
+                    uCharsList |> getUChars charsMatrix lineIndex (charIndex + 1)
             else
                 // 次の行に移る
                 getUChars charsMatrix (lineIndex + 1) 0 uCharsList
