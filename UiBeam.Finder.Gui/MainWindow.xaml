@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:UiBeam.Finder.Gui"
         mc:Ignorable="d"
-        Title="MainWindow" Height="551" Width="800">
+        Title="MainWindow" Height="566" Width="800">
     <Grid>
         <Menu Height="18" VerticalAlignment="Top">
             <MenuItem Header="ファイル(_F)">
@@ -35,7 +35,10 @@
                 <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
                     <Grid>
                         <TextBlock 
-                            x:Name="OutputBlock" TextWrapping="NoWrap" Margin="10,10,10,10" FontSize="14"/>
+                            x:Name="OutputBlock" TextWrapping="NoWrap" Margin="10,31,10,10" FontSize="14"/>
+                        <TextBlock 
+                            x:Name="OutputStatusBlock" Margin="10,10,10,0" TextWrapping="NoWrap"
+                            Text="status" VerticalAlignment="Top"/>
                     </Grid>
                 </ScrollViewer>
 

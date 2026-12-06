@@ -21,6 +21,7 @@ namespace UiBeam.Finder.Gui
             InitializeComponent();
 
             this.Title = $"{_appName} ver.{_appVersion}";
+            OutputStatusBlock.Text = "";
         }
 
         /// <summary>
@@ -114,16 +115,38 @@ namespace UiBeam.Finder.Gui
                         OutputBlock.Inlines.Add(newLineRun);
                         lineIndex++;
                     }
+
+                    var count = uibeamList.Length;
+                    OutputStatusBlock.Text = "";
+                    var status1 = new Run()
+                    {
+                        Text = $"[SUCCESS] ",
+                        Foreground = System.Windows.Media.Brushes.Green
+                    };
+                    var status2 = new Run()
+                    {
+                        Text = $"{count} 件のういビームが発見されました!",
+                        Foreground = System.Windows.Media.Brushes.Black
+                    };
+                    OutputStatusBlock.Inlines.Add(status1);
+                    OutputStatusBlock.Inlines.Add(status2);
                 }
                 else
                 {
-                    var run = new Run()
+                    var status1 = new Run()
+                    {
+                        Text = $"[NONE] ",
+                        Foreground = System.Windows.Media.Brushes.Orange
+                    };
+                    var status2 = new Run()
                     {
                         Text = "ういビーム検出器はういビームを発見できませんでした。",
                         Foreground = System.Windows.Media.Brushes.Black
                     };
                     OutputBlock.Text = "";
-                    OutputBlock.Inlines.Add(run);
+                    OutputStatusBlock.Text = "";
+                    OutputStatusBlock.Inlines.Add(status1);
+                    OutputStatusBlock.Inlines.Add(status2);
                 }
             }
             else
