@@ -8,6 +8,9 @@ open System.Text.Json
 open System.Text.Unicode
 
 module FinderResultStore =
+
+    [<Literal>]
+    let private DefaultExtension = ".uibfr"
     
     let save (filePath: string) (textCharsMatrix: char[][]) (uiBeamsList: ((int*int) list) list) =
         let data: FinderResultData = {
@@ -18,11 +21,18 @@ module FinderResultStore =
                 UiBeamsList = uiBeamsList
             }
 
+        // ファイル拡張子の正規化
+        let normalizedFilePath =
+            if Path.GetExtension(filePath) <> DefaultExtension then
+                Path.ChangeExtension(filePath, DefaultExtension)
+            else
+                filePath
+
         let option = new JsonSerializerOptions()
         option.Encoder <- JavaScriptEncoder.Create(UnicodeRanges.All)
         option.WriteIndented <- true
         let json = JsonSerializer.Serialize(data, option)
-        File.WriteAllText(filePath, json, Encoding.UTF8)
+        File.WriteAllText(normalizedFilePath, json, Encoding.UTF8)
 
     let read (filePath: string) =
         let content = File.ReadAllText(filePath, Encoding.UTF8)
