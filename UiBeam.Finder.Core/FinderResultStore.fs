@@ -9,12 +9,18 @@ open System.Text.Unicode
 
 module FinderResultStore =
 
+    type FormatError =
+        | InvalidIdentifier
+
+    [<Literal>]
+    let private DefaultFormatId = "UiBeam.Finder.FinderResultStore"
+
     [<Literal>]
     let private DefaultExtension = ".uibfr"
     
     let save (filePath: string) (textCharsMatrix: char[][]) (uiBeamsList: ((int*int) list) list) =
         let data: FinderResultData = {
-                FormatId = "UiBeam.Finder.FinderResultStore"
+                FormatId = DefaultFormatId
                 FormatVersion = "1.0"
                 Timestamp = DateTime.Now.ToString("o")
                 TextCharacterMatrix = textCharsMatrix
@@ -34,10 +40,13 @@ module FinderResultStore =
         let json = JsonSerializer.Serialize(data, option)
         File.WriteAllText(normalizedFilePath, json, Encoding.UTF8)
 
-    let read (filePath: string) =
+    let read (filePath: string): Result<FinderResultData, FormatError> =
         let content = File.ReadAllText(filePath, Encoding.UTF8)
         let option = new JsonSerializerOptions()
         option.Encoder <- JavaScriptEncoder.Create(UnicodeRanges.All)
         option.WriteIndented <- true
         let data = JsonSerializer.Deserialize<FinderResultData>(content, option)
-        data
+        if data.FormatId = DefaultFormatId then
+            Ok data
+        else
+            Error FormatError.InvalidIdentifier
