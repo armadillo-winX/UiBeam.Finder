@@ -7,7 +7,7 @@ open System.Text.Encodings.Web
 open System.Text.Json
 open System.Text.Unicode
 
-module FinderResultStore =
+module FinderResultSnapshotStore =
 
     type FormatError =
         | InvalidIdentifier
