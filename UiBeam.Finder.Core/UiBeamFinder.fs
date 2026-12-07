@@ -71,7 +71,8 @@ module UiBeamFinder =
                     let next = getChar charsMatrix nl nc
                     match next with
                     | Some c -> 
-                        if checkChar state c then 
+                        // 同じ文字の重複判定を排除する
+                        if checkChar state c && uibeam |> List.contains (nl, nc) = false then 
                             let nUiBeam = uibeam @ [(nl, nc)]
                             nUiBeamList <- nUiBeamList @ [nUiBeam]
                         else
