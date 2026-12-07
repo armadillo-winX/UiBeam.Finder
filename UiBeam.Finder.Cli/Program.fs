@@ -88,6 +88,14 @@ let findAndSave (path: string) (text: string) =
     else
         printfn "ういビーム検出器はういビームを発見できませんでした。\r\n"
 
+let printArgsInvalidError () =
+    printfn "コマンドライン引数が正しくありません。"
+    printfn "ういビーム検出器 CLI では、コマンドライン引数を指定しないか、またはファイルパスをコマンドライン引数として指定可能です。"
+    printfn "[例] PS> ./uibf \"D:\\test\\sample.txt\""
+    printfn "また、--save オプションで保存先ファイルパスを指定することで、結果を保存することができます。"
+    printfn "出力ファイルのファイル拡張子は .uibfr です。"
+    printfn "[例] PS> ./uibf \"D:\\test\\sample.txt\" --save \".\\output.uibfr\""
+
 let rec mainLoop () =
     printfn "テキストファイルのパスを入力 (または :q で終了):"
 
@@ -139,8 +147,24 @@ let main args =
         else
             printfn "ファイル '%s' は存在しません。\r\n" filePath
             1
+    else if args |> Array.length = 3 then
+        if args.[1] = "--save" then
+            let filePath = args.[0]
+            let destPath = args.[2]
+            if File.Exists(filePath) then
+                try
+                    File.ReadAllText(filePath) |> findAndSave destPath
+                    0
+                with
+                |_ as ex -> 
+                    printfn "エラー\r\n%s\r\n" ex.Message
+                    1
+            else
+                printfn "ファイル '%s' は存在しません。\r\n" filePath
+                1
+        else
+            printArgsInvalidError()
+            1
     else
-        printfn "コマンドライン引数が多すぎます。"
-        printfn "%s では、コマンドライン引数を指定しないか、またはファイルパスをコマンドライン引数として指定可能です。" appName
-        printfn "[例] PS> ./uibf \"D:\\test\\sample.txt\""
+        printArgsInvalidError()
         1
