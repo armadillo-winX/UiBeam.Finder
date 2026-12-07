@@ -3,7 +3,7 @@ namespace UiBeam.Finder.Core
 open System.Text.Json.Serialization
 
 [<CLIMutable>]
-type FinderResultData = {
+type FinderResultSnapshot = {
     [<JsonPropertyName("formatID")>] FormatId: string
     [<JsonPropertyName("formatVersion")>] FormatVersion: string
     [<JsonPropertyName("timestamp")>] Timestamp: string

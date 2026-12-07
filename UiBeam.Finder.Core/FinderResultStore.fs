@@ -19,7 +19,7 @@ module FinderResultStore =
     let private DefaultExtension = ".uibfr"
     
     let save (filePath: string) (result: FinderResult) =
-        let data: FinderResultData = {
+        let data: FinderResultSnapshot = {
                 FormatId = DefaultFormatId
                 FormatVersion = "1.0"
                 Timestamp = DateTime.Now.ToString("o")
@@ -45,7 +45,7 @@ module FinderResultStore =
         let option = new JsonSerializerOptions()
         option.Encoder <- JavaScriptEncoder.Create(UnicodeRanges.All)
         option.WriteIndented <- true
-        let data = JsonSerializer.Deserialize<FinderResultData>(content, option)
+        let data = JsonSerializer.Deserialize<FinderResultSnapshot>(content, option)
         if data.FormatId = DefaultFormatId then
             Ok {
                 TextCharacterMatrix = data.TextCharacterMatrix
