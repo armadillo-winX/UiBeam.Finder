@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Include="FinderResultData.fs" />
     <Compile Include="FinderResultStore.fs" />
     <Compile Include="CharUtil.fs" />
     <Compile Include="TextMatrix.fs" />
