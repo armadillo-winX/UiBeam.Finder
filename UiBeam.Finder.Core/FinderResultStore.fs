@@ -18,13 +18,13 @@ module FinderResultStore =
     [<Literal>]
     let private DefaultExtension = ".uibfr"
     
-    let save (filePath: string) (textCharsMatrix: char[][]) (uiBeamsList: ((int*int) list) list) =
+    let save (filePath: string) (result: FinderResult) =
         let data: FinderResultData = {
                 FormatId = DefaultFormatId
                 FormatVersion = "1.0"
                 Timestamp = DateTime.Now.ToString("o")
-                TextCharacterMatrix = textCharsMatrix
-                UiBeamsList = uiBeamsList
+                TextCharacterMatrix = result.TextCharacterMatrix
+                UiBeamsList = result.UiBeamsList
             }
 
         // ファイル拡張子の正規化
@@ -40,13 +40,16 @@ module FinderResultStore =
         let json = JsonSerializer.Serialize(data, option)
         File.WriteAllText(normalizedFilePath, json, Encoding.UTF8)
 
-    let read (filePath: string): Result<FinderResultData, FormatError> =
+    let read (filePath: string): Result<FinderResult, FormatError> =
         let content = File.ReadAllText(filePath, Encoding.UTF8)
         let option = new JsonSerializerOptions()
         option.Encoder <- JavaScriptEncoder.Create(UnicodeRanges.All)
         option.WriteIndented <- true
         let data = JsonSerializer.Deserialize<FinderResultData>(content, option)
         if data.FormatId = DefaultFormatId then
-            Ok data
+            Ok {
+                TextCharacterMatrix = data.TextCharacterMatrix
+                UiBeamsList = data.UiBeamsList
+            }
         else
             Error FormatError.InvalidIdentifier
