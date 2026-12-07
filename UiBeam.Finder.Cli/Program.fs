@@ -85,6 +85,8 @@ let findAndSave (path: string) (text: string) =
 
         { FinderResult.TextCharacterMatrix = arr; FinderResult.UiBeamsList = uibeamList }
         |> FinderResultSnapshotStore.save path
+        printfn "結果をファイルに保存しました。%s" path
+        printfn ""
     else
         printfn "ういビーム検出器はういビームを発見できませんでした。\r\n"
 
