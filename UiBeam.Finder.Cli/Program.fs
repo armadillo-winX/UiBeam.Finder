@@ -54,6 +54,40 @@ let find (text: string) =
     else
         printfn "ういビーム検出器はういビームを発見できませんでした。\r\n"
 
+// テキストからういビームを探索して結果を出力してさらに保存します。
+let findAndSave (path: string) (text: string) =
+    let arr = TextMatrix.toCharMatrix text
+    printfn "[探索する文字列]\r\n%s" text
+    printfn ""
+
+    let uibeamList = arr |> UiBeamFinder.start
+    //printfn "uibeamList = %A" uibeamList
+
+    let uibeamCount = uibeamList |> List.length
+    if uibeamCount > 0 then
+        printfn "%d 件のういビームが発見されました!" uibeamCount
+        printfn ""
+        let mutable lineIndex = 0
+        for line in arr do
+            let mutable charIndex = 0
+            for c in line do
+                let isUiBeamResult = isUiBeam uibeamList (lineIndex, charIndex) 0 0
+                if isUiBeamResult then
+                    Console.ForegroundColor <- ConsoleColor.Red
+                    Console.Write(c)
+                    Console.ResetColor()
+                else
+                    Console.Write(c)
+                charIndex <- charIndex + 1
+            Console.Write("\r\n")
+            lineIndex <- lineIndex + 1
+        Console.Write("\r\n")
+
+        { FinderResult.TextCharacterMatrix = arr; FinderResult.UiBeamsList = uibeamList }
+        |> FinderResultSnapshotStore.save path
+    else
+        printfn "ういビーム検出器はういビームを発見できませんでした。\r\n"
+
 let rec mainLoop () =
     printfn "テキストファイルのパスを入力 (または :q で終了):"
 
