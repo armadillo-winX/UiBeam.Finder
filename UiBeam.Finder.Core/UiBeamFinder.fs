@@ -63,6 +63,9 @@ module UiBeamFinder =
                         (ll + 1, lc);      // 縦読み
                         (ll + 1, lc + 1)   // 斜め読み
                         (ll + 1, lc - 1)   // 斜め読み
+                        (ll - 1, lc)       // 上から下への縦読み
+                        (ll - 1, lc + 1)   // 上から下への斜め読み
+                        (ll - 1, lc - 1)   // 上から下への斜め読み
                         |]
                 for (nl, nc) in nextChars do
                     let next = getChar charsMatrix nl nc
