@@ -94,8 +94,12 @@ let readFinderResultSnapshot (snapshotPath: string) =
     let result = snapshotPath |> FinderResultSnapshotStore.read
     match result with
     | Ok r ->
+        Console.ForegroundColor <- ConsoleColor.Yellow
+        printfn "======================================"
         printfn "過去の探索結果を表示しています。"
-        printfn "-------------------------------"
+        printfn "======================================"
+        printfn ""
+        Console.ResetColor()
         let arr = r.TextCharacterMatrix
         printfn "[探索した文字列]\r\n"
         for l in arr do
