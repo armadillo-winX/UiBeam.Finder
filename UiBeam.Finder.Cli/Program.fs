@@ -94,8 +94,10 @@ let readFinderResultSnapshot (snapshotPath: string) =
     let result = snapshotPath |> FinderResultSnapshotStore.read
     match result with
     | Ok r ->
+        printfn "過去の探索結果を表示しています。"
+        printfn "-------------------------------"
         let arr = r.TextCharacterMatrix
-        printfn "[探索する文字列]\r\n"
+        printfn "[探索した文字列]\r\n"
         for l in arr do
             for ch in l do
                 Console.Write(ch)
@@ -108,7 +110,7 @@ let readFinderResultSnapshot (snapshotPath: string) =
 
         let uibeamCount = uibeamList |> List.length
         if uibeamCount > 0 then
-            printfn "%d 件のういビームが発見されました!" uibeamCount
+            printfn "検出されたういビームの数: %d" uibeamCount
             printfn ""
             let mutable lineIndex = 0
             for line in arr do
