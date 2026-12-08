@@ -136,6 +136,8 @@ let printArgsInvalidError () =
     printfn "また、--save オプションで保存先ファイルパスを指定することで、結果を保存することができます。"
     printfn "出力ファイルのファイル拡張子は .uibfr です。"
     printfn "[例] PS> ./uibf \"D:\\test\\sample.txt\" --save \".\\output.uibfr\""
+    printfn "保存した結果は、--read オプションによって読み取ることができます。"
+    printfn "[例] PS> ./uibf \".\\output.uibfr\""
 
 let rec mainLoop () =
     printfn "テキストファイルのパスを入力 (または :q で終了):"
@@ -187,6 +189,19 @@ let main args =
                 1
         else
             printfn "ファイル '%s' は存在しません。\r\n" filePath
+            1
+    else if args |> Array.length = 2 then
+        if args.[0] = "--read" then
+            let snapshotPath = args.[1]
+            try
+                snapshotPath |> readFinderResultSnapshot
+                0
+            with
+            |_ as ex -> 
+                printfn "エラー\r\n%s\r\n" ex.Message
+                1
+        else
+            printArgsInvalidError()
             1
     else if args |> Array.length = 3 then
         if args.[1] = "--save" then
