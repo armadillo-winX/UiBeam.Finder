@@ -90,6 +90,45 @@ let findAndSave (path: string) (text: string) =
     else
         printfn "ういビーム検出器はういビームを発見できませんでした。\r\n"
 
+let readFinderResultSnapshot (snapshotPath: string) =
+    let result = snapshotPath |> FinderResultSnapshotStore.read
+    match result with
+    | Ok r ->
+        let arr = r.TextCharacterMatrix
+        printfn "[探索する文字列]\r\n"
+        for l in arr do
+            for ch in l do
+                Console.Write(ch)
+            Console.Write("\r\n")
+
+        printfn ""
+
+        let uibeamList = r.UiBeamsList
+        //printfn "uibeamList = %A" uibeamList
+
+        let uibeamCount = uibeamList |> List.length
+        if uibeamCount > 0 then
+            printfn "%d 件のういビームが発見されました!" uibeamCount
+            printfn ""
+            let mutable lineIndex = 0
+            for line in arr do
+                let mutable charIndex = 0
+                for c in line do
+                    let isUiBeamResult = isUiBeam uibeamList (lineIndex, charIndex) 0 0
+                    if isUiBeamResult then
+                        Console.ForegroundColor <- ConsoleColor.Red
+                        Console.Write(c)
+                        Console.ResetColor()
+                    else
+                        Console.Write(c)
+                    charIndex <- charIndex + 1
+                Console.Write("\r\n")
+                lineIndex <- lineIndex + 1
+            Console.Write("\r\n")
+        else
+            printfn "ういビーム検出器はういビームを発見できませんでした。\r\n"
+    | Error e -> printfn "ファイル '%s' は正しいういビーム検出器のスナップショットではないようです。" snapshotPath
+
 let printArgsInvalidError () =
     printfn "コマンドライン引数が正しくありません。"
     printfn "ういビーム検出器 CLI では、コマンドライン引数を指定しないか、またはファイルパスをコマンドライン引数として指定可能です。"
