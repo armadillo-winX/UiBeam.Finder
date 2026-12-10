@@ -16,12 +16,19 @@ namespace UiBeam.Finder.Gui
         private readonly string? _appName = VersionInfo.AppName;
         private readonly string? _appVersion = VersionInfo.AppVersion;
 
+        private char[][] TextCharMatrix { get; set; }
+
+        private (int, int)[][] UiBeamsList { get; set; }
+
         public MainWindow()
         {
             InitializeComponent();
 
             this.Title = $"{_appName}";
             OutputStatusBlock.Text = "";
+
+            this.TextCharMatrix = [];
+            this.UiBeamsList = [];
         }
 
         /// <summary>
@@ -79,6 +86,9 @@ namespace UiBeam.Finder.Gui
                 var content = InputBox.Text;
                 var matrix = TextMatrix.ToCharMatrix(content);
                 var uibeamList = UiBeamFinder.Start(matrix);
+
+                this.TextCharMatrix = matrix;
+                this.UiBeamsList = uibeamList;
                 if (uibeamList.Length > 0)
                 {
                     OutputBlock.Text = "";
