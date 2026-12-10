@@ -11,6 +11,8 @@
             <MenuItem Header="ファイル(_F)">
                 <MenuItem x:Name="OpenTextFileMenuItem" Header="テキストファイルから読み込む(_O)" Click="OpenTextFileMenuItemClick"/>
                 <Separator/>
+                <MenuItem x:Name="SaveFileMenuItem" Header="探索結果を保存(_S)" Click="SaveFileMenuItemClick"/>
+                <Separator/>
                 <MenuItem x:Name="CloseMenuItem" Header="終了(_X)" Click="CloseMenuItemClick"/>
             </MenuItem>
             <MenuItem Header="操作(_A)">

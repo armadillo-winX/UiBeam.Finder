@@ -175,5 +175,39 @@ namespace UiBeam.Finder.Gui
             MessageBox.Show(this, info, "バージョン情報",
                 MessageBoxButton.OK, MessageBoxImage.Information);
         }
+
+        private void SaveFileMenuItemClick(object sender, RoutedEventArgs e)
+        {
+            if (this.TextCharMatrix.Length == 0)
+            {
+                MessageBox.Show(this, "ういビームの探索結果がありません。", "探索結果の保存",
+                    MessageBoxButton.OK, MessageBoxImage.Exclamation);
+                return;
+            }
+
+            SaveFileDialog saveFileDialog = new()
+            {
+                Filter = "ういビーム検出器スナップショット|*.uibfr"
+            };
+            if (saveFileDialog.ShowDialog() == true)
+            {
+                try
+                {
+                    var filePath = saveFileDialog.FileName;
+                    var finderResult = new FinderResult()
+                    {
+                        TextCharacterMatrix = this.TextCharMatrix,
+                        UiBeamsList = this.UiBeamsList,
+                    };
+
+                    FinderResultSnapshotStore.Save(filePath, finderResult);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(this, ex.Message, "エラー",
+                        MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
     }
 }
