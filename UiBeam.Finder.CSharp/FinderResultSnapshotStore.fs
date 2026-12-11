@@ -6,9 +6,10 @@ type CoreFinderResultSnapshot = UiBeam.Finder.Core.FinderResultSnapshot
 
 module CoreFinderResultSnapshotStore = UiBeam.Finder.Core.FinderResultSnapshotStore
 
-module FinderResultSnapshotStore =
+[<AbstractClass; Sealed>]
+type FinderResultSnapshotStore() =
     
-    let Save(filePath: string, result: FinderResult) =
+    static member Save(filePath: string, result: FinderResult) =
         
         let uiBeamsList = result.UiBeamsList |> MatrixUtil.toFsMatrix
         
@@ -18,7 +19,7 @@ module FinderResultSnapshotStore =
         }
         |> CoreFinderResultSnapshotStore.save filePath
 
-    let Read(filePath: string) =
+    static member Read(filePath: string) =
         match filePath |> CoreFinderResultSnapshotStore.read with
         | Ok r ->
             {
