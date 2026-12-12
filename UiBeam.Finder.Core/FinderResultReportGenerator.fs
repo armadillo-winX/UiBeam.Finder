@@ -26,16 +26,19 @@ module FinderResultReportGenerator =
             false 
     
     let generate (filePath: string) (finderResult: FinderResult) =
-        let mutable content = "#ういビーム検出器探索結果レポート" + Environment.NewLine
+        let mutable content = "# ういビーム検出器探索結果レポート" + Environment.NewLine
+        content <- content + Environment.NewLine
 
         let arr = finderResult.TextCharacterMatrix
         let uibeamList = finderResult.UiBeamsList
         let uibeamCount = uibeamList |> List.length
         if uibeamCount > 0 then
-            content <- content + sprintf "検出されたういビームの数 %d 件" uibeamCount
+            content <- content + sprintf "検出されたういビームの数 **%d** 件" uibeamCount
             content <- content + Environment.NewLine
-            content <- "## 探索結果" + Environment.NewLine
-            content <- "ういビームに相当する部分が太字になっています。<br>" + Environment.NewLine
+            content <- content + "## 探索結果" + Environment.NewLine
+            content <- content + Environment.NewLine
+            content <- content + "ういビームに相当する部分が太字になっています。" + Environment.NewLine
+            content <- content + Environment.NewLine
             let mutable lineIndex = 0
             for line in arr do
                 let mutable charIndex = 0
