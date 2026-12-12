@@ -209,5 +209,39 @@ namespace UiBeam.Finder.Gui
                 }
             }
         }
+
+        private void ExportToMdMenuItemClick(object sender, RoutedEventArgs e)
+        {
+            if (this.TextCharMatrix.Length == 0)
+            {
+                MessageBox.Show(this, "ういビームの探索結果がありません。", "探索結果のエクスポート",
+                    MessageBoxButton.OK, MessageBoxImage.Exclamation);
+                return;
+            }
+
+            SaveFileDialog saveFileDialog = new()
+            {
+                Filter = "Markdown ファイル|*.md"
+            };
+            if (saveFileDialog.ShowDialog() == true)
+            {
+                try
+                {
+                    var filePath = saveFileDialog.FileName;
+                    var finderResult = new FinderResult()
+                    {
+                        TextCharacterMatrix = this.TextCharMatrix,
+                        UiBeamsList = this.UiBeamsList,
+                    };
+
+                    FinderResultReportGenerator.Generate(filePath, finderResult);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(this, ex.Message, "エラー",
+                        MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
     }
 }

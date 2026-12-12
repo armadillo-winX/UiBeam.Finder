@@ -12,6 +12,7 @@
                 <MenuItem x:Name="OpenTextFileMenuItem" Header="テキストファイルから読み込む(_O)" Click="OpenTextFileMenuItemClick"/>
                 <Separator/>
                 <MenuItem x:Name="SaveFileMenuItem" Header="探索結果を保存(_S)" Click="SaveFileMenuItemClick"/>
+                <MenuItem x:Name="ExportToMdMenuItem" Header="結果をエクスポート(_Markdown)" Click="ExportToMdMenuItemClick" />
                 <Separator/>
                 <MenuItem x:Name="CloseMenuItem" Header="終了(_X)" Click="CloseMenuItemClick"/>
             </MenuItem>
