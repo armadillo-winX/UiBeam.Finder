@@ -1,7 +1,5 @@
 namespace UiBeam.Finder.CSharp
 
-type CoreFinderResult = UiBeam.Finder.Core.FinderResult
-
 module CoreFinderResultReportGenerator = UiBeam.Finder.Core.FinderResultReportGenerator
 
 [<AbstractClass; Sealed>]
