@@ -20,6 +20,12 @@ namespace UiBeam.Finder.Gui
 
         private (int, int)[][] UiBeamsList { get; set; }
 
+        private enum ViewMode
+        {
+            Live,
+            Archive
+        };
+
         public MainWindow()
         {
             InitializeComponent();
@@ -49,6 +55,81 @@ namespace UiBeam.Finder.Gui
                 }
             }
             return false;
+        }
+
+        private void PutFinderResult(char[][] matrix, (int, int)[][] uibeamList, ViewMode mode)
+        {
+            this.TextCharMatrix = matrix;
+            this.UiBeamsList = uibeamList;
+            if (uibeamList.Length > 0)
+            {
+                OutputBlock.Text = "";
+
+                int lineIndex = 0;
+                foreach (var line in matrix)
+                {
+                    for (int columnIndex = 0; columnIndex < line.Length; columnIndex++)
+                    {
+                        if (IsUiBeam(lineIndex, columnIndex, uibeamList))
+                        {
+                            var run = new Run()
+                            {
+                                Text = line[columnIndex].ToString(),
+                                Foreground = System.Windows.Media.Brushes.Red
+                            };
+                            OutputBlock.Inlines.Add(run);
+                        }
+                        else
+                        {
+                            var run = new Run()
+                            {
+                                Text = line[columnIndex].ToString(),
+                                Foreground = System.Windows.Media.Brushes.Black
+                            };
+                            OutputBlock.Inlines.Add(run);
+                        }
+                    }
+
+                    var newLineRun = new Run()
+                    {
+                        Text = Environment.NewLine,
+                    };
+                    OutputBlock.Inlines.Add(newLineRun);
+                    lineIndex++;
+                }
+
+                var count = uibeamList.Length;
+                OutputStatusBlock.Text = "";
+                var status1 = new Run()
+                {
+                    Text = mode == ViewMode.Live ? $"[SUCCESS] " : "[ARCHIVED]",
+                    Foreground = mode == ViewMode.Live ? System.Windows.Media.Brushes.Green : System.Windows.Media.Brushes.Orange
+                };
+                var status2 = new Run()
+                {
+                    Text = mode == ViewMode.Live ? $"{count} 件のういビームが発見されました!" : $"過去の結果を表示しています。検出件数: {count}",
+                    Foreground = System.Windows.Media.Brushes.Black
+                };
+                OutputStatusBlock.Inlines.Add(status1);
+                OutputStatusBlock.Inlines.Add(status2);
+            }
+            else
+            {
+                var status1 = new Run()
+                {
+                    Text = $"[NONE] ",
+                    Foreground = System.Windows.Media.Brushes.Orange
+                };
+                var status2 = new Run()
+                {
+                    Text = mode == ViewMode.Live ? "ういビーム検出器はういビームを発見できませんでした。" : "過去の結果を表示しています。ういビームは検出されていませんでした。",
+                    Foreground = System.Windows.Media.Brushes.Black
+                };
+                OutputBlock.Text = "";
+                OutputStatusBlock.Text = "";
+                OutputStatusBlock.Inlines.Add(status1);
+                OutputStatusBlock.Inlines.Add(status2);
+            }
         }
 
         private void CloseMenuItemClick(object sender, RoutedEventArgs e)
@@ -87,77 +168,7 @@ namespace UiBeam.Finder.Gui
                 var matrix = TextMatrix.ToCharMatrix(content);
                 var uibeamList = UiBeamFinder.Start(matrix);
 
-                this.TextCharMatrix = matrix;
-                this.UiBeamsList = uibeamList;
-                if (uibeamList.Length > 0)
-                {
-                    OutputBlock.Text = "";
-
-                    int lineIndex = 0;
-                    foreach (var line in matrix)
-                    {
-                        for (int columnIndex = 0; columnIndex < line.Length; columnIndex++)
-                        {
-                            if (IsUiBeam(lineIndex, columnIndex, uibeamList))
-                            {
-                                var run = new Run()
-                                {
-                                    Text = line[columnIndex].ToString(),
-                                    Foreground = System.Windows.Media.Brushes.Red
-                                };
-                                OutputBlock.Inlines.Add(run);
-                            }
-                            else
-                            {
-                                var run = new Run()
-                                {
-                                    Text = line[columnIndex].ToString(),
-                                    Foreground = System.Windows.Media.Brushes.Black
-                                };
-                                OutputBlock.Inlines.Add(run);
-                            }
-                        }
-
-                        var newLineRun = new Run()
-                        {
-                            Text = Environment.NewLine,
-                        };
-                        OutputBlock.Inlines.Add(newLineRun);
-                        lineIndex++;
-                    }
-
-                    var count = uibeamList.Length;
-                    OutputStatusBlock.Text = "";
-                    var status1 = new Run()
-                    {
-                        Text = $"[SUCCESS] ",
-                        Foreground = System.Windows.Media.Brushes.Green
-                    };
-                    var status2 = new Run()
-                    {
-                        Text = $"{count} 件のういビームが発見されました!",
-                        Foreground = System.Windows.Media.Brushes.Black
-                    };
-                    OutputStatusBlock.Inlines.Add(status1);
-                    OutputStatusBlock.Inlines.Add(status2);
-                }
-                else
-                {
-                    var status1 = new Run()
-                    {
-                        Text = $"[NONE] ",
-                        Foreground = System.Windows.Media.Brushes.Orange
-                    };
-                    var status2 = new Run()
-                    {
-                        Text = "ういビーム検出器はういビームを発見できませんでした。",
-                        Foreground = System.Windows.Media.Brushes.Black
-                    };
-                    OutputBlock.Text = "";
-                    OutputStatusBlock.Text = "";
-                    OutputStatusBlock.Inlines.Add(status1);
-                    OutputStatusBlock.Inlines.Add(status2);
-                }
+                PutFinderResult(matrix, uibeamList, ViewMode.Live);
             }
             else
             {
