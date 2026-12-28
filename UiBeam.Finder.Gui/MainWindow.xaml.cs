@@ -254,5 +254,26 @@ namespace UiBeam.Finder.Gui
                 }
             }
         }
+
+        private void OpenFileMenuItemClick(object sender, RoutedEventArgs e)
+        {
+            OpenFileDialog openFileDialog = new()
+            {
+                Filter = "ういビーム検出器スナップショット|*.uibfr"
+            };
+            if (openFileDialog.ShowDialog() == true)
+            {
+                try
+                {
+                    var finderResult = FinderResultSnapshotStore.Read(openFileDialog.FileName);
+                    PutFinderResult(finderResult.TextCharacterMatrix, finderResult.UiBeamsList, ViewMode.Archive);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(this, ex.Message, "エラー",
+                        MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
     }
 }
