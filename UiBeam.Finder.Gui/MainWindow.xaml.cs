@@ -61,6 +61,9 @@ namespace UiBeam.Finder.Gui
         {
             this.TextCharMatrix = matrix;
             this.UiBeamsList = uibeamList;
+
+            if (mode == ViewMode.Archive) InputBox.Clear();
+
             if (uibeamList.Length > 0)
             {
                 OutputBlock.Text = "";
@@ -88,6 +91,11 @@ namespace UiBeam.Finder.Gui
                             };
                             OutputBlock.Inlines.Add(run);
                         }
+
+                        if (mode == ViewMode.Archive)
+                        {
+                            InputBox.Text += line[columnIndex].ToString();
+                        }
                     }
 
                     var newLineRun = new Run()
@@ -95,6 +103,11 @@ namespace UiBeam.Finder.Gui
                         Text = Environment.NewLine,
                     };
                     OutputBlock.Inlines.Add(newLineRun);
+
+                    if (mode == ViewMode.Archive)
+                    {
+                        InputBox.Text += Environment.NewLine;
+                    }
                     lineIndex++;
                 }
 
