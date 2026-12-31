@@ -1,4 +1,6 @@
-﻿open System
+﻿module Program
+
+open System
 open System.IO
 open System.Diagnostics
 open System.Reflection
