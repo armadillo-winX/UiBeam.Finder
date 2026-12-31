@@ -135,15 +135,18 @@ let readFinderResultSnapshot (snapshotPath: string) =
             printfn "ういビーム検出器はういビームを発見できませんでした。\r\n"
     | Error e -> printfn "ファイル '%s' は正しいういビーム検出器のスナップショットではないようです。" snapshotPath
 
+let printHelp () =
+    printfn "ういビーム検出器 CLI"
+    printfn "使い方:"
+    printfn "  uibf                         引数を指定せずに起動して対話的に探索"
+    printfn "  uibf <ファイルパス>           テキストファイルを探索"
+    printfn "  uibf <ファイルパス> --save <保存先>  探索結果を保存 (.uibfr)"
+    printfn "  uibf --read <スナップショット>      保存済みの探索結果を表示"
+    printfn "  uibf --help                   このヘルプを表示"
+
 let printArgsInvalidError () =
     printfn "コマンドライン引数が正しくありません。"
-    printfn "ういビーム検出器 CLI では、コマンドライン引数を指定しないか、またはファイルパスをコマンドライン引数として指定可能です。"
-    printfn "[例] PS> ./uibf \"D:\\test\\sample.txt\""
-    printfn "また、--save オプションで保存先ファイルパスを指定することで、結果を保存することができます。"
-    printfn "出力ファイルのファイル拡張子は .uibfr です。"
-    printfn "[例] PS> ./uibf \"D:\\test\\sample.txt\" --save \".\\output.uibfr\""
-    printfn "保存した結果は、--read オプションによって読み取ることができます。"
-    printfn "[例] PS> ./uibf \".\\output.uibfr\""
+    printHelp()
 
 let rec mainLoop () =
     printfn "テキストファイルのパスを入力 (または :q で終了):"
@@ -180,53 +183,45 @@ let main args =
     printfn "by %s" developerName
     printfn "---------------------------------------------------------------------------"
 
-    if args |> Array.length = 0 then
+    match args with
+    | [||] ->
         printfn "テキストファイルの文字列からういビームを発見します。"
         mainLoop()
-    else if args |> Array.length = 1 then
-        let filePath = args.[0]
+    | [| "--help" |] ->
+        printHelp()
+        0
+    | [| "--read"; snapshotPath |] ->
+        try
+            snapshotPath |> readFinderResultSnapshot
+            0
+        with
+        |_ as ex ->
+            printfn "エラー\r\n%s\r\n" ex.Message
+            1
+    | [| filePath; "--save"; destPath |] ->
         if File.Exists(filePath) then
             try
-                File.ReadAllText(filePath) |> find
+                File.ReadAllText(filePath) |> findAndSave destPath
                 0
             with
-            |_ as ex -> 
+            |_ as ex ->
                 printfn "エラー\r\n%s\r\n" ex.Message
                 1
         else
             printfn "ファイル '%s' は存在しません。\r\n" filePath
             1
-    else if args |> Array.length = 2 then
-        if args.[0] = "--read" then
-            let snapshotPath = args.[1]
+    | [| filePath |] ->
+        if File.Exists(filePath) then
             try
-                snapshotPath |> readFinderResultSnapshot
+                File.ReadAllText(filePath) |> find
                 0
             with
-            |_ as ex -> 
+            |_ as ex ->
                 printfn "エラー\r\n%s\r\n" ex.Message
                 1
         else
-            printArgsInvalidError()
+            printfn "ファイル '%s' は存在しません。\r\n" filePath
             1
-    else if args |> Array.length = 3 then
-        if args.[1] = "--save" then
-            let filePath = args.[0]
-            let destPath = args.[2]
-            if File.Exists(filePath) then
-                try
-                    File.ReadAllText(filePath) |> findAndSave destPath
-                    0
-                with
-                |_ as ex -> 
-                    printfn "エラー\r\n%s\r\n" ex.Message
-                    1
-            else
-                printfn "ファイル '%s' は存在しません。\r\n" filePath
-                1
-        else
-            printArgsInvalidError()
-            1
-    else
+    | _ ->
         printArgsInvalidError()
         1
